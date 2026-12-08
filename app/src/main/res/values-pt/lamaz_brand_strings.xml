@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_icon_restart_message">Você escolheu um novo ícone e logo. Eles serão aplicados quando o LamazTV reiniciar.</string>
+    <string name="app_icon_restart_title">Reiniciar o LamazTV?</string>
+    <string name="auto_start_notification_text">O LamazTV abre quando a TV desperta</string>
+    <string name="common_own_tv_user">Usuário do LamazTV</string>
+    <string name="companion_add_page_title">LamazTV — Adicionar fonte</string>
+    <string name="companion_backup_description">Escolha um arquivo de cópia de segurança do LamazTV (.own ou um .json antigo) e pressione Enviar. Ele será transferido para a TV — pegue o controle remoto e escolha o que deseja restaurar.</string>
+    <string name="companion_backup_page_title">LamazTV — Restaurar cópia de segurança</string>
+    <string name="companion_download_description">Sua TV preparou um arquivo de cópia de segurança do LamazTV. Toque no botão para salvá-lo neste dispositivo (owntv-backup.own). Guarde-o em um local seguro — você poderá usá-lo para fazer uma restauração mais tarde.</string>
+    <string name="companion_download_page_title">LamazTV — Baixar cópia de segurança</string>
+    <string name="companion_edit_page_title">LamazTV — Editar fonte</string>
+    <string name="companion_image_page_title">LamazTV — Imagem de fundo</string>
+    <string name="companion_pin_page_title">LamazTV — Digitar PIN</string>
+    <string name="companion_saved_page_title">LamazTV — Enviado</string>
+    <string name="content_epg_own_player">Reprodutor do LamazTV</string>
+    <string name="content_exit_owntv">Sair do LamazTV?</string>
+    <string name="content_storage_folder_fallback">Sua pasta de downloads não está disponível agora, então os downloads estão sendo salvos na pasta do próprio LamazTV até ela voltar.</string>
+    <string name="local_auto_sync_accept_body">
+        <xliff:g id="device">%1$s</xliff:g> quer se sincronizar sozinho com este dispositivo sempre que o LamazTV estiver aberto nos dois. Só entra o que você permitir neste dispositivo, e qualquer um dos dois pode desativá-la.</string>
+    <string name="local_auto_sync_listen_description">Ativado: dispositivos pareados podem sincronizar com este sempre que o LamazTV estiver aberto aqui. Desativado: só enquanto o modo de sincronização estiver ativado.</string>
+    <string name="local_sync_browser_body">Este endereço é para o app LamazTV no seu outro dispositivo. Abra a Sincronização local lá e escolha este dispositivo na lista.</string>
+    <string name="local_sync_browser_title">Sincronização local do LamazTV</string>
+    <string name="local_sync_error_unreachable">Não foi possível alcançar este dispositivo. Nele, abra LamazTV → Mais → Sincronização local e ligue o Modo de sincronização. Os dois precisam estar no mesmo Wi-Fi.</string>
+    <string name="player_trailer_blocked_title">Este trailer não pode ser reproduzido no LamazTV</string>
+    <string name="recording_failed_drm">Este canal é protegido por DRM, então pode ser assistido, mas não gravado. A proteção vem do seu provedor, não do LamazTV.</string>
+    <string name="recovery_title">LamazTV não conseguiu abrir seu banco de dados</string>
+    <string name="settings_app_icon_sheet_mobile">Como o LamazTV aparece na sua tela inicial. O app reinicia uma vez.</string>
+    <string name="settings_app_icon_summary">Cor do ícone e do logo do LamazTV</string>
+    <string name="settings_app_startup_description">O que o LamazTV abre ao iniciar</string>
+    <string name="settings_auto_frame_rate_warning_description">Este dispositivo roda Android <xliff:g id="android_version">%1$s</xliff:g>. Abaixo do Android 12, a TV não consegue informar ao LamazTV quais taxas de atualização ela pode alternar suavemente; portanto, alterar a taxa pode deixar a tela preta por um ou dois segundos — às vezes mais de uma vez durante um programa.\n\nRecomendamos deixar a Taxa de atualização automática desativada aqui. Se a sua TV alternar sem problemas, ative-a e veja: você pode desativá-la novamente a qualquer momento.</string>
+    <string name="settings_auto_frame_rate_warning_description_mobile">Este dispositivo roda Android <xliff:g id="android_version">%1$s</xliff:g>. Abaixo do Android 12, o dispositivo não consegue informar ao LamazTV quais taxas de atualização ele pode alternar suavemente; portanto, alterar a taxa pode deixar a tela preta por um ou dois segundos — às vezes mais de uma vez durante um programa.\n\nRecomendamos deixar a Taxa de atualização automática desativada aqui. Se a sua tela alternar sem problemas, ative-a e veja: você pode desativá-la novamente a qualquer momento.</string>
+    <string name="settings_auto_start_boot_description">Abrir o LamazTV quando a TV for ligada</string>
+    <string name="settings_auto_start_wake_description">Abrir o LamazTV quando a TV sair do modo de espera</string>
+    <string name="settings_catchup_player_internal">Reprodutor do LamazTV</string>
+    <string name="settings_dns_toggle_description">Resolver todas as consultas de domínio do LamazTV por meio de um servidor DNS personalizado.</string>
+    <string name="settings_ffmpeg_audio_description">Ativado: o ExoPlayer também pode decodificar sons para os quais o dispositivo não tem decodificador, como DTS, TrueHD ou MP2. Os decodificadores do próprio dispositivo continuam tendo prioridade. Desativado: o ExoPlayer usa só os decodificadores do dispositivo. O mpv sempre decodifica com FFmpeg. Alterar isso reinicia o LamazTV.</string>
+    <string name="settings_ffmpeg_audio_restart_message">O decodificador de áudio muda quando o LamazTV reiniciar.</string>
+    <string name="settings_help_app_icon">O ícone do LamazTV na tela inicial da TV. A tela inicial pode levar um momento para mostrar a mudança.</string>
+    <string name="settings_help_auto_start_boot">Abre o LamazTV sozinho quando a TV termina de iniciar, na tela escolhida em Inicialização do aplicativo. O Android só deixa um app abrir sozinho se ele puder se sobrepor a outros apps, então ativar esta opção abre a tela dessa permissão. Algumas TVs não a oferecem e, nelas, o início automático não funciona.</string>
+    <string name="settings_help_auto_start_wake">Abre o LamazTV sempre que a TV sai do modo de espera, mesmo se você a despertou para outro app. Se Inicialização do aplicativo abrir um canal, cada despertar inicia essa transmissão. Enquanto estiver ativado, o LamazTV mantém um pequeno serviço em segundo plano com uma notificação silenciosa. Como o início ao ligar, precisa da permissão para se sobrepor a outros apps.</string>
+    <string name="settings_help_bg_background">Stage mostra as cores suaves do LamazTV. Imagem mostra uma imagem sua atrás de cada tela. Liso é um fundo escuro e uniforme.</string>
+    <string name="settings_help_brand_accent">O logo do LamazTV no menu, em Sobre e na configuração mostra o triângulo de reprodução na sua cor de destaque. O ícone da tela inicial mantém as próprias cores.</string>
+    <string name="settings_help_fonts">A fonte usada em todo o LamazTV e o tamanho do texto. Os pop-ups usam a mesma fonte.</string>
+    <string name="settings_help_pip">Pressione Início ou abra outro app enquanto um vídeo é reproduzido em tela cheia ou no minirreprodutor, e ele continua em uma janela pequena sobre o resto da TV. Abra o LamazTV de novo para voltar à tela cheia; feche a janela para parar a reprodução. A Multivisão fica no LamazTV.</string>
+    <string name="settings_help_startup">O que o LamazTV mostra ao iniciar: a Página inicial, o último canal assistido, seus favoritos ou um canal que você escolher.</string>
+    <string name="settings_help_theme">O LamazTV foi feito para o tema escuro. Sistema segue a configuração da própria TV, quando existe; Claro combina com um ambiente iluminado.</string>
+    <string name="settings_language_pick_help">Usar <xliff:g id="language">%1$s</xliff:g> no LamazTV, qualquer que seja o idioma da TV.</string>
+    <string name="settings_language_system_help">O LamazTV segue o idioma da TV (agora <xliff:g id="language">%1$s</xliff:g>). Escolha um abaixo para usá-lo só no LamazTV.</string>
+    <string name="settings_live_tune_timeout_description">Se um canal ao vivo não mostrar imagem até esse tempo, o LamazTV para de tentar e avisa você, em vez de deixar uma tela preta enquanto passa por todos os seus reprodutores. «Nunca» continua tentando, o que num canal que seu provedor removeu pode levar bem mais de um minuto. As esperas que o provedor pede não são contadas.</string>
+    <string name="settings_proxy_description">Envie todo o tráfego e a reprodução do LamazTV por meio de um proxy HTTP.</string>
+    <string name="settings_recording_timers_inexact">Este dispositivo não permite que o LamazTV defina alarmes exatos, então uma gravação pode começar alguns minutos atrasada. As gravações começam mais cedo para compensar.</string>
+    <string name="settings_restore_remote_description">Em qualquer aparelho com navegador na mesma Wi-Fi — celular, computador ou outra TV —, escaneie o QR (ou abra a URL), digite este PIN, escolha o seu arquivo de backup do LamazTV e envie. Depois você escolhe aqui o que restaurar.</string>
+    <string name="settings_sources_probe_unknown">O LamazTV não conseguiu descobrir quantos canais este provedor permite.</string>
+    <string name="settings_sources_probe_warning">Muitos provedores nunca informam quantos canais você pode assistir ao mesmo tempo, então o LamazTV descobre abrindo alguns e vendo quais continuam. Tudo o que estiver em reprodução será interrompido, e isso pode levar até dois minutos.</string>
+    <string name="settings_surround_forced_description">Surround — envia Dolby/DTS para um receptor 5.1/7.1 real. Se ele ficar sem som ou engasgar, o LamazTV ainda assim volta para o estéreo e avisa você.</string>
+    <string name="setup_byo_source_description">O LamazTV é um reprodutor — use sua própria fonte Xtream, M3U ou Stalker.</string>
+    <string name="setup_disclaimer">O LamazTV é apenas um reprodutor de mídia. Ele não inclui canais, listas de reprodução nem conteúdo. Você é responsável por adicionar suas próprias fontes Xtream, M3U ou Stalker às quais tenha acesso legal.</string>
+    <string name="setup_line_app_icon">Como o LamazTV aparece na tela inicial da TV</string>
+    <string name="setup_line_app_icon_mobile">Como o LamazTV aparece na sua tela inicial</string>
+    <string name="setup_set_up_owntv">Configurar o LamazTV</string>
+    <string name="setup_sync_device_description">Copie tudo do seu outro dispositivo LamazTV por Wi-Fi</string>
+    <string name="setup_welcome_title">Boas-vindas ao LamazTV</string>
+    <string name="sports_alerts_footnote">Com o LamazTV fechado, os alertas costumam chegar em até um minuto. Se o celular ficar parado com a tela desligada por muito tempo, o Android pode segurá-los por até cerca de 15 minutos. O cartão de placar ao vivo não é segurado.</string>
+    <string name="sports_alerts_when_closed">Alertas com o LamazTV fechado</string>
+    <string name="sports_no_playlist_body">Placar, tabelas e alertas funcionam sem ela. Com uma lista, o LamazTV encontra todos os canais que exibem esta partida.</string>
+    <string name="sports_sport_buttons_description">Meus esportes: só o que você escolheu. Todos os esportes: todas as ligas que o LamazTV conhece, o que demora mais para carregar.</string>
+</resources>

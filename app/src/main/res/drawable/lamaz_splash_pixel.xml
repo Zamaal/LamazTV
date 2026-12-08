@@ -1,0 +1,1 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/lamaz_mark_pixel"><target android:name="lamaz_mark" android:animation="@animator/lamaz_splash_scale"/></animated-vector>

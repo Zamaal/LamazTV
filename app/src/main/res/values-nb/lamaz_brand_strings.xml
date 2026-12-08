@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_icon_restart_message">Du har valgt et nytt ikon og en ny logo. De tas i bruk når LamazTV startes på nytt.</string>
+    <string name="app_icon_restart_title">Starte LamazTV på nytt?</string>
+    <string name="auto_start_notification_text">LamazTV åpnes når TV-en våkner</string>
+    <string name="common_own_tv_user">LamazTV-bruker</string>
+    <string name="companion_add_page_title">LamazTV – legg til kilde</string>
+    <string name="companion_backup_description">Velg en LamazTV-sikkerhetskopifil (.own eller en eldre .json), og trykk på Send. Den overføres til TV-en – ta fjernkontrollen og velg hva som skal gjenopprettes der.</string>
+    <string name="companion_backup_page_title">LamazTV – gjenopprett sikkerhetskopi</string>
+    <string name="companion_download_description">TV-en har klargjort en LamazTV-sikkerhetskopifil. Trykk på knappen for å lagre den på denne enheten (owntv-backup.own). Oppbevar den på et trygt sted — du kan gjenopprette fra den senere.</string>
+    <string name="companion_download_page_title">LamazTV – last ned sikkerhetskopi</string>
+    <string name="companion_edit_page_title">LamazTV — Rediger kilde</string>
+    <string name="companion_image_page_title">LamazTV – bakgrunnsbilde</string>
+    <string name="companion_pin_page_title">LamazTV – skriv inn PIN-kode</string>
+    <string name="companion_saved_page_title">LamazTV – sendt</string>
+    <string name="content_epg_own_player">LamazTV-avspiller</string>
+    <string name="content_exit_owntv">Avslutt LamazTV?</string>
+    <string name="content_storage_folder_fallback">Nedlastingsmappen er ikke tilgjengelig akkurat nå, så nedlastinger lagres i LamazTVs egen mappe til den er tilbake.</string>
+    <string name="local_auto_sync_accept_body">
+        <xliff:g id="device">%1$s</xliff:g> vil synkronisere selv med denne enheten når LamazTV er åpen på begge. Bare det du tillater på denne enheten, kommer inn, og hvilken som helst av dem kan slå det av.</string>
+    <string name="local_auto_sync_listen_description">På: parede enheter kan synkronisere med denne når LamazTV er åpen her. Av: bare mens synkroniseringsmodus er på.</string>
+    <string name="local_sync_browser_body">Denne adressen er for LamazTV-appen på den andre enheten. Åpne Lokal synkronisering der og velg denne enheten fra listen.</string>
+    <string name="local_sync_browser_title">LamazTV lokal synkronisering</string>
+    <string name="local_sync_error_unreachable">Enheten kunne ikke nås. Åpne LamazTV → Mer → Lokal synkronisering på den og slå på Synkroniseringsmodus. Begge enhetene må være på samme Wi-Fi.</string>
+    <string name="player_trailer_blocked_title">Denne traileren kan ikke spilles av i LamazTV</string>
+    <string name="recording_failed_drm">Denne kanalen er DRM-beskyttet, så den kan ses, men ikke tas opp. Beskyttelsen kommer fra leverandøren din, ikke fra LamazTV.</string>
+    <string name="recovery_title">LamazTV kunne ikke åpne databasen sin</string>
+    <string name="settings_app_icon_sheet_mobile">Hvordan LamazTV vises på startskjermen din. Appen starter på nytt én gang.</string>
+    <string name="settings_app_icon_summary">Farge på LamazTV-ikonet og -logoen</string>
+    <string name="settings_app_startup_description">Hva LamazTV åpner ved oppstart</string>
+    <string name="settings_auto_frame_rate_warning_description">Denne enheten kjører Android <xliff:g id="android_version">%1$s</xliff:g>. Under Android 12 kan TV-en ikke fortelle LamazTV hvilke oppdateringsfrekvenser den kan bytte til uten problemer, så det å endre oppdateringsfrekvensen kan føre til at skjermen blir svart i et par sekunder — noen ganger mer enn én gang under et program.\n\nVi anbefaler å la Auto bildefrekvens være av her. Hvis TV-en din bytter problemfritt, slå den på og se: du kan endre den tilbake når som helst.</string>
+    <string name="settings_auto_frame_rate_warning_description_mobile">Denne enheten kjører Android <xliff:g id="android_version">%1$s</xliff:g>. Under Android 12 kan enheten ikke fortelle LamazTV hvilke oppdateringsfrekvenser den kan bytte til uten problemer, så det å endre oppdateringsfrekvensen kan føre til at skjermen blir svart i et par sekunder — noen ganger mer enn én gang under et program.\n\nVi anbefaler å la Auto bildefrekvens være av her. Hvis skjermen din bytter problemfritt, slå den på og se: du kan endre den tilbake når som helst.</string>
+    <string name="settings_auto_start_boot_description">Åpne LamazTV når TV-en slås på</string>
+    <string name="settings_auto_start_wake_description">Åpne LamazTV når TV-en våkner fra hvilemodus</string>
+    <string name="settings_catchup_player_internal">LamazTV-avspiller</string>
+    <string name="settings_dns_toggle_description">Utfør alle domeneoppslag for LamazTV via en egendefinert DNS-server.</string>
+    <string name="settings_ffmpeg_audio_description">På: ExoPlayer kan også dekode lyd som enheten ikke har dekoder for, for eksempel DTS, TrueHD eller MP2. Enhetens egne dekodere kommer fortsatt først. Av: ExoPlayer bruker bare enhetens dekodere. mpv dekoder alltid med FFmpeg. En endring starter LamazTV på nytt.</string>
+    <string name="settings_ffmpeg_audio_restart_message">Lyddekoderen byttes når LamazTV har startet på nytt.</string>
+    <string name="settings_help_app_icon">LamazTV-ikonet på TV-ens startskjerm. Det kan ta et øyeblikk før startskjermen viser endringen.</string>
+    <string name="settings_help_auto_start_boot">Åpner LamazTV av seg selv når TV-en har startet, på skjermen som er valgt i Oppstart av appen. Android lar bare en app åpne seg selv hvis den får vises over andre apper, så når du slår på dette, åpnes skjermen for den tillatelsen. Noen TV-er tilbyr den ikke, og der kan automatisk start ikke fungere.</string>
+    <string name="settings_help_auto_start_wake">Åpner LamazTV hver gang TV-en våkner fra hvilemodus, også når du vekket den for en annen app. Hvis Oppstart av appen åpner en kanal, starter hver oppvåkning den strømmen. Så lenge dette er på, holder LamazTV en liten bakgrunnstjeneste i gang med et lydløst varsel. Som automatisk start ved påslag trenger den tillatelse til å vises over andre apper.</string>
+    <string name="settings_help_bg_background">Stage viser LamazTVs egne myke farger. Bilde viser ditt eget bilde bak hver skjerm. Ensfarget er en flat mørk flate.</string>
+    <string name="settings_help_brand_accent">LamazTV-logoen i menyen, Om og oppsettet viser avspillingstrekanten i aksentfargen din. Ikonet på startskjermen beholder sine egne farger.</string>
+    <string name="settings_help_fonts">Skrifttypen i hele LamazTV og hvor stor teksten er. Popup-vinduer bruker samme skrifttype.</string>
+    <string name="settings_help_pip">Trykk på Hjem eller åpne en annen app mens en video spilles i fullskjerm eller i miniavspilleren, så fortsetter den i et lite vindu over resten av TV-en. Åpne LamazTV igjen for å få den tilbake i fullskjerm; lukk vinduet for å stoppe avspillingen. Multivisning blir i LamazTV.</string>
+    <string name="settings_help_startup">Hva LamazTV viser ved oppstart: Hjem, kanalen du så sist, favorittene dine eller en kanal du velger.</string>
+    <string name="settings_help_theme">LamazTV er laget for mørkt tema. System følger TV-ens egen innstilling hvis den finnes; lyst passer i et lyst rom.</string>
+    <string name="settings_language_pick_help">Bruk <xliff:g id="language">%1$s</xliff:g> i LamazTV, uansett hvilket språk TV-en har.</string>
+    <string name="settings_language_system_help">LamazTV følger TV-ens språk (nå <xliff:g id="language">%1$s</xliff:g>). Velg et nedenfor for å bruke det bare i LamazTV.</string>
+    <string name="settings_live_tune_timeout_description">Hvis en direktekanal ikke har vist bilde innen dette tidspunktet, slutter LamazTV å prøve og sier fra, i stedet for å la en svart skjerm bli stående mens den går gjennom alle spillerne sine. «Aldri» fortsetter å prøve, noe som på en kanal leverandøren din har fjernet kan ta godt over ett minutt. Ventetid leverandøren selv ber om, telles ikke med.</string>
+    <string name="settings_proxy_description">Send all LamazTV-trafikk og avspilling gjennom en HTTP-proxy.</string>
+    <string name="settings_recording_timers_inexact">Denne enheten lar ikke LamazTV sette nøyaktige alarmer, så et opptak kan starte noen minutter for sent. Opptak starter tidligere for å veie opp for det.</string>
+    <string name="settings_restore_remote_description">På en hvilken som helst enhet med nettleser på samme Wi-Fi – telefon, datamaskin eller en annen TV – skann QR-koden (eller åpne URL-en), skriv inn denne PIN-koden, velg LamazTV-sikkerhetskopien din og send den. Deretter velger du her hva som skal gjenopprettes.</string>
+    <string name="settings_sources_probe_unknown">LamazTV klarte ikke å finne ut hvor mange kanaler denne leverandøren tillater.</string>
+    <string name="settings_sources_probe_warning">Mange leverandører sier aldri hvor mange kanaler du kan se samtidig, så LamazTV finner det ut ved å åpne noen og se hvilke som holder. Alt som spilles av nå, stopper, og dette kan ta opptil to minutter.</string>
+    <string name="settings_surround_forced_description">Surround – send Dolby/DTS til en ekte 5.1/7.1-mottaker. Hvis det blir stille eller hakker, faller LamazTV fortsatt tilbake til stereo og gir beskjed.</string>
+    <string name="setup_byo_source_description">LamazTV er en avspiller – bruk din egen Xtream-, M3U- eller Stalker-kilde.</string>
+    <string name="setup_disclaimer">LamazTV er bare en medieavspiller. Appen inneholder ingen kanaler, spillelister eller noe innhold. Du er selv ansvarlig for å legge til egne Xtream-, M3U- eller Stalker-kilder som du har lovlig tilgang til.</string>
+    <string name="setup_line_app_icon">Hvordan LamazTV vises på TV-ens startskjerm</string>
+    <string name="setup_line_app_icon_mobile">Hvordan LamazTV vises på startskjermen din</string>
+    <string name="setup_set_up_owntv">Konfigurer LamazTV</string>
+    <string name="setup_sync_device_description">Kopier alt fra den andre LamazTV-enheten din over Wi-Fi</string>
+    <string name="setup_welcome_title">Velkommen til LamazTV</string>
+    <string name="sports_alerts_footnote">Når LamazTV er lukket, kommer varsler vanligvis innen ett minutt. Har telefonen ligget stille med skjermen av lenge, kan Android holde dem tilbake i opptil rundt 15 minutter. Det direkte resultatkortet holdes ikke tilbake.</string>
+    <string name="sports_alerts_when_closed">Varsler når LamazTV er lukket</string>
+    <string name="sports_no_playlist_body">Resultater, tabeller og varsler virker uten. Med en spilleliste finner LamazTV alle kanaler som viser kampen.</string>
+    <string name="sports_sport_buttons_description">Mine sporter: bare det du har valgt. Alle sporter: alle ligaer LamazTV kjenner, og det tar lengre tid å laste inn.</string>
+</resources>
