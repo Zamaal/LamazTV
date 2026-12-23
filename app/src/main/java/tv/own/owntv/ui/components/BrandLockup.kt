@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -17,9 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -54,49 +55,58 @@ private fun accentTriangle(): Color? {
 }
 
 /**
- * LamazTV mark with the selected icon colour. Pixel keeps its dot-matrix style.
+ * The Lumière mark in the selected launcher colour.
  * With Accent-colored logo on, the play triangle takes the selected theme accent.
  * [followAccent] false draws the icon as the launcher shows it (the icon pickers).
  */
 @Composable
 fun BrandMark(icon: AppIcon, size: Dp, modifier: Modifier = Modifier, followAccent: Boolean = true) {
-    val selected = if (icon == AppIcon.EGGSHELL) Color(0xFFB89BFF) else Color(icon.accent)
-    val accent = accentTriangle().takeIf { followAccent } ?: selected
-    val pixel = icon == AppIcon.PIXEL && size > 32.dp
-    val hat = painterResource(R.drawable.lamaz_christmas_hat)
-    Canvas(modifier.size(size).drawWithContent {
-        drawContent()
-        val edge = this.size.minDimension
-        with(hat) { draw(Size(edge, edge)) }
-    }) {
-        val unit = this.size.minDimension / 108f
-        drawRoundRect(
-            color = Color(0xFF252134),
-            topLeft = Offset(5 * unit, 5 * unit),
-            size = androidx.compose.ui.geometry.Size(98 * unit, 98 * unit),
-            cornerRadius = androidx.compose.ui.geometry.CornerRadius(22 * unit),
-        )
-        val l = androidx.compose.ui.graphics.Path().apply {
-            moveTo(24*unit, 24*unit); lineTo(40*unit, 24*unit); lineTo(40*unit, 70*unit)
-            lineTo(68*unit, 70*unit); lineTo(84*unit, 86*unit); lineTo(24*unit, 86*unit); close()
-        }
-        val play = androidx.compose.ui.graphics.Path().apply {
-            moveTo(51*unit, 24*unit); lineTo(85*unit,45*unit); lineTo(51*unit,66*unit); close()
-        }
-        if (pixel) {
-            for (row in 0..6) for (col in 0..6) {
-                val x = 27 + col * 9
-                val y = 27 + row * 9
-                when {
-                    col <= 1 || row >= 5 -> drawCircle(selected, 3.2f * unit, Offset(x * unit, y * unit))
-                    col in 3..6 && kotlin.math.abs(row - 2) <= 6 - col -> drawCircle(accent, 3.2f * unit, Offset(x * unit, y * unit))
-                }
-            }
-        } else {
-            drawPath(l, selected)
-            drawPath(play, accent)
+    val resource = when (icon) {
+        AppIcon.BOARD -> R.drawable.lamaz_mark_board
+        AppIcon.COBALT -> R.drawable.lamaz_mark_cobalt
+        AppIcon.EGGSHELL -> R.drawable.lamaz_mark_eggshell
+        AppIcon.OLIVE -> R.drawable.lamaz_mark_olive
+        AppIcon.OLIVE_CREAM -> R.drawable.lamaz_mark_olive_cream
+        AppIcon.PETROL -> R.drawable.lamaz_mark_petrol
+        AppIcon.PIXEL -> R.drawable.lamaz_mark_pixel
+        AppIcon.SUNFLOWER -> R.drawable.lamaz_mark_sunflower
+        AppIcon.TOMATO -> R.drawable.lamaz_mark_tomato
+    }
+    val accent = if (followAccent) accentTriangle() else null
+    val triangle = remember {
+        Path().apply {
+            moveTo(60f, 28f)
+            lineTo(86f, 43f)
+            quadraticTo(93f, 47f, 86f, 51f)
+            lineTo(60f, 65f)
+            quadraticTo(53f, 69f, 53f, 61f)
+            lineTo(53f, 33f)
+            quadraticTo(53f, 24f, 60f, 28f)
+            close()
         }
     }
+    val gloss = remember(accent) {
+        accent?.let {
+            Brush.linearGradient(
+                0f to lerp(it, Color.White, 0.80f),
+                0.49f to it,
+                1f to lerp(it, Color(0xFF291B61), 0.34f),
+                start = Offset(52f, 25f),
+                end = Offset(79f, 63f),
+            )
+        }
+    }
+    Image(
+        painter = painterResource(resource),
+        contentDescription = null,
+        modifier = modifier.size(size).drawWithContent {
+            drawContent()
+            if (gloss != null) {
+                val factor = this.size.minDimension / 108f
+                withTransform({ scale(factor, factor, Offset.Zero) }) { drawPath(triangle, gloss) }
+            }
+        },
+    )
 }
 
 /**

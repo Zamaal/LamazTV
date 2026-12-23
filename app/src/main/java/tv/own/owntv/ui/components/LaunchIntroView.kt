@@ -18,14 +18,14 @@ import kotlin.math.sin
 
 /** A short, local reveal of our own mark, drawn above the already-loaded launch destination. */
 internal class LaunchIntroView(context: Context) : View(context) {
-    private val mark = requireNotNull(context.getDrawable(R.drawable.lamaz_intro_mark)).mutate()
-    private val wordmark = requireNotNull(context.getDrawable(R.drawable.lamaz_splash_name)).mutate()
+    private val mark = requireNotNull(context.getDrawable(R.drawable.lamaz_lumiere_intro)).mutate()
+    private val wordmark = requireNotNull(context.getDrawable(R.drawable.lamaz_lumiere_wordmark)).mutate()
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rayColors = intArrayOf(0xFF7061FF.toInt(), 0xFFA38AFF.toInt(), 0xFFEACDFF.toInt(), 0xFF76DDEB.toInt())
     private var progress = 0f
     private val animator = ValueAnimator.ofFloat(0f, 1f).apply {
-        duration = 980L
+        duration = 1120L
         interpolator = LinearInterpolator()
         addUpdateListener {
             progress = it.animatedFraction
@@ -46,8 +46,8 @@ internal class LaunchIntroView(context: Context) : View(context) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (w == 0 || h == 0) return
         glowPaint.shader = RadialGradient(
-            w / 2f, h * 0.46f, min(w, h) * 0.65f,
-            0xFF38245E.toInt(), Color.TRANSPARENT, Shader.TileMode.CLAMP,
+            w / 2f, h * 0.43f, min(w, h) * 0.58f,
+            0xFF30246B.toInt(), Color.TRANSPARENT, Shader.TileMode.CLAMP,
         )
     }
 
@@ -68,11 +68,11 @@ internal class LaunchIntroView(context: Context) : View(context) {
         val rays = canvas.save()
         canvas.rotate(-16f, w / 2f, h / 2f)
         val spread = 28f * unit + sweep * w * 0.42f
-        for (index in -8..8) {
+        for (index in -4..4) {
             val x = w / 2f + index * spread / 8f
             rayPaint.color = rayColors[(index + 8) % rayColors.size]
-            rayPaint.alpha = (energy * (55 + (8 - kotlin.math.abs(index)) * 11)).roundToInt()
-            val halfWidth = unit * (1f + energy * 2f)
+            rayPaint.alpha = (energy * (21 + (4 - kotlin.math.abs(index)) * 7)).roundToInt()
+            val halfWidth = unit * (0.7f + energy)
             canvas.drawRect(x - halfWidth, -h * 0.2f, x + halfWidth, h * 1.2f, rayPaint)
         }
         canvas.restoreToCount(rays)
@@ -87,8 +87,8 @@ internal class LaunchIntroView(context: Context) : View(context) {
             (centerX + radius).roundToInt(), (centerY + radius).roundToInt(),
         )
         mark.draw(canvas)
-        val nameWidth = 328f * unit
-        val nameY = centerY + 92f * unit
+        val nameWidth = 354f * unit
+        val nameY = centerY + 75f * unit
         wordmark.alpha = (phase(0.31f, 0.59f) * 255).roundToInt()
         wordmark.setBounds(
             (centerX - nameWidth / 2).roundToInt(), nameY.roundToInt(),

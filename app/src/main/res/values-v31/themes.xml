@@ -4,47 +4,47 @@
     <style name="Theme.OwnTV.Starting.Petrol">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_petrol</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Sunflower">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_sunflower</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Cobalt">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_cobalt</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Tomato">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_tomato</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Board">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_board</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Eggshell">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_eggshell</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Olive">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_olive</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.OliveCream">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_olive_cream</item>
         <item name="windowSplashScreenAnimationDuration">800</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <style name="Theme.OwnTV.Starting.Pixel">
         <item name="windowSplashScreenAnimatedIcon">@drawable/lamaz_splash_pixel</item>
         <item name="windowSplashScreenAnimationDuration">600</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_splash_name</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/lamaz_lumiere_wordmark</item>
     </style>
     <!-- Animations Off: the same launch screen with the still mark. MainActivity hands one of these to
          SplashScreen.setSplashScreenTheme (Android 13+), which applies from the next launch on. -->
