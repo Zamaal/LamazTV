@@ -657,14 +657,10 @@ fun PlayerHud(
             }
         }
 
-        // The REC badge, and it is deliberately OUTSIDE `if (controlsVisible)`.
-        //
-        // The shell hides the status pill during fullscreen playback, so without this a recording
-        // running behind the picture would be completely invisible — which is the one thing that
-        // must not happen. It is drawn whenever anything is recording, HUD up or down, and it is not
-        // focusable and not interactive: stopping a recording is the Recordings screen's job, and a
-        // stop button one stray D-pad press from the middle of a programme is not a kindness.
-        RecordingBadge(modifier = Modifier.align(Alignment.TopEnd))
+        // Keep the recording indicator visible even when the controls hide.
+        if (!controlsVisible) {
+            RecordingBadge(Modifier.align(Alignment.TopEnd).padding(top = 18.dp, end = 22.dp))
+        }
 
         if (controlsVisible) {
             // Scrims: a FLAT semi-transparent panel behind the controls, feathered to transparent only at
@@ -678,28 +674,26 @@ fun PlayerHud(
                     0.5f to hudShade(0.68f),
                     1.0f to Color.Transparent,
                 ))
-            Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(260.dp)
+            Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(192.dp)
                 .gradientWash(
                     vertical = true,
                     0.0f to Color.Transparent,
-                    0.45f to hudShade(0.68f),
-                    1.0f to hudShade(0.78f),
+                    0.5f to hudShade(0.58f),
+                    1.0f to hudShade(0.92f),
                 ))
 
-            // The active engine (MPV/EXO) leads the mini chips so users can always tell which player is on.
-            // One unified strip: back · logo · chips-over-channel-name · Now/Next guide. The channel name
-            // used to be drawn twice (here and in a floating card below), with the guide stranded on the
-            // right edge — that space belongs to the history list now.
             TopBar(
                 player, isLive, listOfNotNull(engineChip) + streamChips.ifEmpty { listOfNotNull(videoRes) }, duration, onBack,
                 modifier = Modifier.align(Alignment.TopStart),
                 below = matchLine,
-                trailing = if (error == null) liveEpgCard else null,
-                // Hidden behind an error overlay along with the rest of the chrome: a clock ticking
-                // over a failure message just draws the eye to the wrong thing.
-                centre = if (error == null) {
-                    { PlayerClock(watchingMs = watchingWallMs?.invoke()) }
+                programme = if (error == null) liveEpgCard else null,
+                liveStatus = if (isLive && error == null) {
+                    { LiveStateBadge(timeshiftOffset()) }
                 } else null,
+                trailing = {
+                    if (error == null) PlayerClock(watchingMs = watchingWallMs?.invoke())
+                    RecordingBadge()
+                },
             )
 
             // Hide the transport (play/seek/prev/next) and bottom bar while an error is up — the error

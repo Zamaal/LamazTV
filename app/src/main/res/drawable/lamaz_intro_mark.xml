@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/lamaz_mark_cobalt" />
+    <item android:drawable="@drawable/lamaz_christmas_hat" />
+</layer-list>

@@ -15,7 +15,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
@@ -61,7 +63,12 @@ fun BrandMark(icon: AppIcon, size: Dp, modifier: Modifier = Modifier, followAcce
     val selected = if (icon == AppIcon.EGGSHELL) Color(0xFFB89BFF) else Color(icon.accent)
     val accent = accentTriangle().takeIf { followAccent } ?: selected
     val pixel = icon == AppIcon.PIXEL && size > 32.dp
-    Canvas(modifier.size(size)) {
+    val hat = painterResource(R.drawable.lamaz_christmas_hat)
+    Canvas(modifier.size(size).drawWithContent {
+        drawContent()
+        val edge = this.size.minDimension
+        with(hat) { draw(Size(edge, edge)) }
+    }) {
         val unit = this.size.minDimension / 108f
         drawRoundRect(
             color = Color(0xFF252134),

@@ -1823,7 +1823,6 @@ fun OwnTVShell(
                             // The live row is dimmed while an archive plays — it is context, not the
                             // thing being watched — and returns to full strength back at the live edge.
                             androidx.compose.foundation.layout.Column(
-                                horizontalAlignment = androidx.compose.ui.Alignment.End,
                                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(7.dp),
                             ) {
                                 if (watching != null) {

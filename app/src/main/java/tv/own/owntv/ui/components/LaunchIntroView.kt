@@ -18,7 +18,7 @@ import kotlin.math.sin
 
 /** A short, local reveal of our own mark, drawn above the already-loaded launch destination. */
 internal class LaunchIntroView(context: Context) : View(context) {
-    private val mark = requireNotNull(context.getDrawable(R.drawable.lamaz_mark_cobalt)).mutate()
+    private val mark = requireNotNull(context.getDrawable(R.drawable.lamaz_intro_mark)).mutate()
     private val wordmark = requireNotNull(context.getDrawable(R.drawable.lamaz_splash_name)).mutate()
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rayPaint = Paint(Paint.ANTI_ALIAS_FLAG)

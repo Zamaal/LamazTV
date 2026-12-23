@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -103,32 +104,30 @@ internal fun CircleButton(icon: OwnTVIcon, size: Int, primary: Boolean = false, 
         radius = (size / 2f).dp,
         modifier = modifier.size(size.dp),
         focusStyle = StageFocus.FILLED,
-        idle = Modifier.background(if (primary) hudInk.copy(alpha = 0.95f) else hudInk.copy(alpha = 0.10f), CircleShape),
-        accent = hudFocus(ring = hudInk),
+        idle = Modifier.background(
+            if (primary) hudAccent.copy(alpha = 0.28f) else hudInk.copy(alpha = 0.10f),
+            CircleShape,
+        ),
+        accent = hudFocus(ring = hudAccent),
         contentAlignment = Alignment.Center,
     ) { focused ->
         OwnTVIcon(
             icon,
-            tint = when {
-                focused -> hudOnAccent
-                primary -> tv.own.owntv.ui.theme.stageTone(Color(0xFF0E1513), Color.White)
-                else -> hudInk
-            },
+            tint = if (focused) hudOnAccent else hudInk,
             filled = true,
             modifier = Modifier.size((size * 0.42f).dp),
         )
     }
 }
 
-/** The transport buttons live in one frosted capsule instead of floating loose over the video. */
+/** A compact background keeps the transport readable over a bright scene. */
 @Composable
 internal fun TransportCapsule(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
         modifier
             .clip(RoundedCornerShape(44.dp))
-            .background(hudShade(0.55f))
-            .border(1.dp, hudInk.copy(alpha = 0.10f), RoundedCornerShape(44.dp))
-            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .background(hudShade(0.72f))
+            .padding(horizontal = 5.dp, vertical = 5.dp)
             .focusGroup(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -136,19 +135,18 @@ internal fun TransportCapsule(modifier: Modifier = Modifier, content: @Composabl
     )
 }
 
-/**
- * The dock: one container holding band A (the instrument) over band B (the tools). Same fill and rim
- * as [TransportCapsule] at the dock's own 22 dp radius, so the two read as one material.
- */
 @Composable
 internal fun Dock(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    // No clip: the fill and rim already take the shape, and a clip cut off the seek bar's time bubble,
-    // which floats above band A — outside the dock.
+    // Let the seek bar's time bubble float above the dock.
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier
-            .background(hudShade(0.55f), RoundedCornerShape(22.dp))
-            .border(1.dp, hudInk.copy(alpha = 0.10f), RoundedCornerShape(22.dp))
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .background(
+                Brush.verticalGradient(listOf(hudAccent.copy(alpha = 0.12f), hudShade(0.66f))),
+                shape,
+            )
+            .border(1.dp, hudInk.copy(alpha = 0.08f), shape)
+            .padding(horizontal = 12.dp, vertical = 5.dp),
         content = content,
     )
 }
@@ -169,8 +167,7 @@ internal fun TimeCap(text: String, alignment: Alignment.Horizontal) {
 
 /**
  * The live state, as one object with two states: red with a pulsing dot at the edge, amber and static
- * with the offset while behind. Replaces the LIVE badge that used to sit in the top bar — live status
- * belongs beside the timeline that describes it.
+ * with the offset while behind.
  */
 @Composable
 internal fun LiveStateBadge(offsetSec: Int?) {
@@ -194,7 +191,7 @@ internal fun LiveStateBadge(offsetSec: Int?) {
         ).value
     }
     Row(
-        Modifier.clip(RoundedCornerShape(7.dp)).background(tint.copy(alpha = 0.85f)).padding(horizontal = 9.dp, vertical = 3.dp),
+        Modifier.clip(RoundedCornerShape(20.dp)).background(tint.copy(alpha = 0.80f)).padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp),
     ) {
@@ -285,15 +282,14 @@ internal fun SpeedButton(label: String, active: Boolean, toolLabel: String, onCl
         onClick = onClick,
         radius = 12.dp,
         modifier = Modifier.heightIn(min = 44.dp),
-        // Focus as light: the accent rim, a wash of it and a soft glow, all from the accent that reads over video.
-        focusStyle = StageFocus.FX,
+        focusStyle = StageFocus.FILLED,
         accent = hudFocus(ring = hudAccent),
         contentAlignment = Alignment.Center,
     ) { focused ->
         // The rate itself is the icon — the extra ">>" glyph read as a seek control next to the real
         // rewind/forward buttons, and "1.0x" already says everything the button does. Focused, the
         // word "Speed" joins it so the rate is not the only thing naming the button.
-        val tint = if (active) hudAccent else if (focused) hudInk else hudInk.copy(alpha = 0.78f)
+        val tint = if (focused) hudOnAccent else if (active) hudAccent else hudInk.copy(alpha = 0.86f)
         Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(label, style = tv.own.owntv.ui.theme.stageText(25, 600), color = tint, fontWeight = FontWeight.SemiBold)
             ExpandingLabel(focused, toolLabel, value = null, tint = tint)
@@ -316,8 +312,7 @@ internal fun EngineToggle(label: String, active: Boolean, toolLabel: String, onC
         onClick = onClick,
         radius = 12.dp,
         modifier = Modifier.heightIn(min = 44.dp),
-        // Focus as light: the accent rim, a wash of it and a soft glow, all from the accent that reads over video.
-        focusStyle = StageFocus.FX,
+        focusStyle = StageFocus.FILLED,
         accent = hudFocus(ring = hudAccent),
         contentAlignment = Alignment.Center,
     ) { focused ->
@@ -326,7 +321,7 @@ internal fun EngineToggle(label: String, active: Boolean, toolLabel: String, onC
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            val tint = if (active) hudAccent else if (focused) hudInk else hudInk.copy(alpha = 0.78f)
+            val tint = if (focused) hudOnAccent else if (active) hudAccent else hudInk.copy(alpha = 0.86f)
             OwnTVIcon(OwnTVIcon.SWAP, tint = tint, filled = true, modifier = Modifier.size(16.dp))
             // The engine name stays the value; focus adds the word for the thing it switches, so the
             // pill reads "EXO Player" rather than leaving MPV/EXO to be guessed at.
@@ -357,13 +352,12 @@ internal fun CtrlButton(
         radius = 12.dp,
         // A square 44 dp while collapsed; focus lets it grow sideways to fit its label.
         modifier = Modifier.height(44.dp).widthIn(min = 44.dp),
-        // Focus as light: the accent rim, a wash of it and a soft glow, all from the accent that reads over video.
-        focusStyle = StageFocus.FX,
+        focusStyle = StageFocus.FILLED,
         accent = hudFocus(ring = hudAccent),
         contentAlignment = Alignment.Center,
     ) { focused ->
         val pad by animateDpAsState(if (focused) 12.dp else 0.dp, ownTvTween(140), label = "toolPadding")
-        val tint = if (active) activeTint else if (focused) hudInk else hudInk.copy(alpha = 0.78f)
+        val tint = if (focused) hudOnAccent else if (active) activeTint else hudInk.copy(alpha = 0.86f)
         Row(Modifier.padding(horizontal = pad), verticalAlignment = Alignment.CenterVertically) {
             Box(contentAlignment = Alignment.Center) {
                 OwnTVIcon(icon, tint = tint, filled = true, modifier = Modifier.size(22.dp))
