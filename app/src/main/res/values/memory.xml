@@ -2,7 +2,7 @@
     <string name="memory_title">Memory game</string>
     <string name="memory_help">Find all 6 pairs. Use the arrows and OK to turn a card over.</string>
     <string name="memory_stats">Pairs  %1$d / 6     •     Moves  %2$d</string>
-    <string name="memory_record">Best  %1$d moves</string>
+    <string name="memory_record">Best score  %1$d</string>
     <string name="memory_win">Well done! You found all 6 pairs.</string>
     <string name="memory_reset">Play again</string>
     <string name="memory_symbols">Star|Heart|Music|TV|Headphones|Play</string>
