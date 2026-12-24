@@ -184,7 +184,23 @@ private const val BACKDROP_SETTLE_MS = 260L
  * the page on its left (34%) and bottom (38%), under the left and bottom washes so the hero always reads.
  */
 @Composable
-internal fun VodCinematicBackdrop(url: String?, series: Boolean, modifier: Modifier = Modifier) {
+internal fun VodCinematicBackdrop(url: String?, series: Boolean, modifier: Modifier = Modifier, poster: String? = null) {
+    // When the provider has only portrait artwork, keep its original proportions.
+    if (url.isNullOrBlank()) {
+        var art by remember { mutableStateOf<String?>(null) }
+        LaunchedEffect(poster) {
+            delay(BACKDROP_SETTLE_MS)
+            art = poster
+        }
+        Crossfade(targetState = art, animationSpec = ownTvTween(260),
+            modifier = modifier.padding(top = 104.mpx, end = 150.mpx), label = "vodPortrait") { image ->
+            if (!image.isNullOrBlank()) AsyncImage(
+                model = image, contentDescription = null, contentScale = ContentScale.Fit,
+                modifier = Modifier.height(406.mpx).aspectRatio(2f / 3f).clip(RoundedCornerShape(20.mpx)),
+            )
+        }
+        return
+    }
     var settled by remember { mutableStateOf(url) }
     // Art already shown once is in the image cache: it swaps at once; only new art waits the settle.
     val seen = remember { HashSet<String>() }

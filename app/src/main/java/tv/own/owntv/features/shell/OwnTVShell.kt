@@ -2102,6 +2102,9 @@ fun OwnTVShell(
         val settingsRepo = koinInject<tv.own.owntv.core.settings.SettingsRepository>()
         val updateCheckOnStart by settingsRepo.updateCheckOnStart.collectAsStateWithLifecycle(initialValue = false)
         LaunchedEffect(updateCheckOnStart) {
+            // GitHub only distributes ARM releases signed with the production key.
+            // Keep manual checks available, but skip startup checks in emulator previews.
+            if (tv.own.owntv.BuildConfig.DEBUG && tv.own.owntv.BuildConfig.FLAVOR == "x86_64") return@LaunchedEffect
             // Once per launch: a rebuilt shell must not bring the "latest version" card back.
             if (updateCheckOnStart && !showStartupToast && !shellVm.startupUpdateCheckDone) {
                 kotlinx.coroutines.delay(5_000)

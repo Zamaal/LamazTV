@@ -1,0 +1,9 @@
+<resources>
+    <string name="memory_title">Jeu de mémoire</string>
+    <string name="memory_help">Retrouve les 6 paires. Utilise les flèches et OK pour retourner une carte.</string>
+    <string name="memory_stats">Paires  %1$d / 6     •     Coups  %2$d</string>
+    <string name="memory_record">Record  %1$d coups</string>
+    <string name="memory_win">Bravo ! Les 6 paires sont réunies.</string>
+    <string name="memory_reset">Rejouer</string>
+    <string name="memory_symbols">Étoile|Cœur|Musique|Télévision|Casque|Lecture</string>
+</resources>
